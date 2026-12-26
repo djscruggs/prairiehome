@@ -1,6 +1,7 @@
 // Turns the downloaded pages in .cache/ into data/shows.json.
 import {mkdir, readdir, readFile, writeFile} from 'node:fs/promises';
 import {parseListing, parseShow} from './archive.ts';
+import {corrections} from './corrections.ts';
 
 process.on('unhandledRejection', reason => {
   console.error('Unhandled Rejection:', reason);
@@ -26,7 +27,7 @@ for(const file of files.filter(name => name.startsWith('show-'))) {
   const id = file.slice('show-'.length, -'.html'.length);
   const show = parseShow(id, await read(file), summaries.get(id) ?? '');
   if(show) {
-    shows.push(show);
+    shows.push({...show, ...corrections[id]});
   } else {
     withoutAudio.push(id);
   }
