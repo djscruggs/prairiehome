@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-title" content="Prairie Home">
+<title>Prairie Home archive search</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1>Prairie Home archive</h1>
+  <form id="search" role="search">
+    <input id="query" type="search" placeholder="Guest, song, or city" aria-label="Search shows" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+    <div class="filters">
+      <select id="year" aria-label="Year"><option value="">All years</option></select>
+      <label><input id="hide-rebroadcasts" type="checkbox"> Hide rebroadcasts</label>
+    </div>
+  </form>
+</header>
+<main>
+  <p id="status" role="status">Loading shows…</p>
+  <ol id="results"></ol>
+  <button id="more" type="button" hidden>Show more</button>
+  <details>
+    <summary>Listen in a podcast app</summary>
+    <p>Copy a feed address, then paste it into the search bar in your podcast app.</p>
+    <p><button type="button" data-feed="feed.xml">Copy original broadcasts feed</button></p>
+    <p><button type="button" data-feed="rebroadcasts.xml">Copy rebroadcasts feed</button></p>
+  </details>
+  <footer>Unofficial index of the <a href="https://www.prairiehome.org/">Prairie Home Companion archive</a>. Audio streams from the publisher.</footer>
+</main>
+<section id="player" aria-label="Player" hidden>
+  <p id="now-playing"></p>
+  <div class="controls">
+    <button id="back" type="button" aria-label="Back 15 seconds">−15</button>
+    <audio id="audio" controls preload="none"></audio>
+    <button id="forward" type="button" aria-label="Forward 30 seconds">+30</button>
+  </div>
+</section>
+</body>
+</html>
